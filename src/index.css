@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dark cyberpunk portfolio design system */
+
+@layer base {
+  :root {
+    --background: 222 47% 4%;
+    --foreground: 210 100% 95%;
+
+    --card: 224 47% 6%;
+    --card-foreground: 210 100% 95%;
+
+    --popover: 224 47% 6%;
+    --popover-foreground: 210 100% 95%;
+
+    --primary: 270 100% 75%;
+    --primary-foreground: 222 47% 4%;
+
+    --secondary: 195 100% 50%;
+    --secondary-foreground: 222 47% 4%;
+
+    --muted: 217 33% 12%;
+    --muted-foreground: 210 20% 65%;
+
+    --accent: 270 100% 75%;
+    --accent-foreground: 222 47% 4%;
+
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 15%;
+    --input: 217 33% 15%;
+    --ring: 270 100% 75%;
+
+    --radius: 0.75rem;
+
+    /* Custom design tokens */
+    --neon-purple: 270 100% 75%;
+    --neon-cyan: 195 100% 50%;
+    --neon-pink: 330 100% 70%;
+    --dark-purple: 262 83% 10%;
+    --darker-purple: 258 92% 6%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--neon-purple)), hsl(var(--neon-cyan)));
+    --gradient-dark: linear-gradient(135deg, hsl(var(--dark-purple)), hsl(var(--darker-purple)));
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)) / 0.8, hsl(var(--dark-purple)) / 0.4);
+    
+    /* Glows */
+    --glow-purple: 0 0 30px hsl(var(--neon-purple) / 0.5);
+    --glow-cyan: 0 0 30px hsl(var(--neon-cyan) / 0.5);
+    --glow-subtle: 0 0 20px hsl(var(--primary) / 0.2);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter antialiased;
+    background: var(--gradient-dark);
+    min-height: 100vh;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply backdrop-blur-lg bg-white/5 border border-white/10 rounded-xl;
+    box-shadow: var(--glow-subtle);
+  }
+
+  .neon-text {
+    @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
+    text-shadow: var(--glow-purple);
+  }
+
+  .glow-border {
+    @apply border border-primary/50;
+    box-shadow: var(--glow-purple);
+  }
+
+  .hero-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .floating-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite alternate;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+  0% { box-shadow: var(--glow-subtle); }
+  100% { box-shadow: var(--glow-purple); }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s ease-out;
+}
